@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 - Amayfly</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="auth-page">
+    <form class="panel" th:action="@{/login}" method="post">
+        <h1>登录</h1>
+        <p class="error" th:if="${param.error}">用户名或密码错误。</p>
+        <p class="muted" th:if="${param.logout}">你已退出登录。</p>
+        <label>
+            用户名
+            <input name="username" autocomplete="username" required>
+        </label>
+        <label>
+            密码
+            <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">登录</button>
+    </form>
+</main>
+</body>
+</html>

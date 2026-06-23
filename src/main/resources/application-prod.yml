@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${AMAYFLY_DATASOURCE_URL}
+    username: ${AMAYFLY_DATASOURCE_USERNAME}
+    password: ${AMAYFLY_DATASOURCE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  thymeleaf:
+    cache: true
+
+amayfly:
+  admin:
+    username: ${AMAYFLY_ADMIN_USERNAME}
+    email: ${AMAYFLY_ADMIN_EMAIL}
+    password: ${AMAYFLY_ADMIN_PASSWORD}

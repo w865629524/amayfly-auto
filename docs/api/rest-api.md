@@ -44,6 +44,8 @@ Base URL:
 | POST | `/auth/tokens` | 创建 CLI Token | 登录用户 |
 | DELETE | `/auth/tokens/{id}` | 撤销 CLI Token | 登录用户 |
 
+迭代 1 已实现表单登录，详见 [用户登录](auth-login.md)。
+
 ## 3. 用户接口
 
 | 方法 | 路径 | 说明 | 权限 |
@@ -54,6 +56,11 @@ Base URL:
 | POST | `/admin/users` | 创建用户 | 管理员 |
 | GET | `/admin/users` | 用户列表 | 管理员 |
 | PATCH | `/admin/users/{id}` | 更新用户状态或角色 | 管理员 |
+
+迭代 1 已实现：
+
+- [当前用户资料](user-profile.md)
+- [管理员创建用户](admin-create-user.md)
 
 创建用户请求：
 

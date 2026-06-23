@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">博客内容</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}">Amayfly</a>
+    <nav>
+        <a th:href="@{/admin}">管理后台</a>
+    </nav>
+</header>
+<main class="article">
+    <p class="eyebrow" th:text="${slug}">slug</p>
+    <h1 th:text="${title}">博客内容</h1>
+    <p th:text="${content}">Content</p>
+</main>
+</body>
+</html>

@@ -39,3 +39,20 @@
 - 输入密码可访问：不支持搜索和列表。
 - 指定用户可访问：仅授权用户可访问。
 - 仅自己可访问：仅作者和管理员可访问。
+
+## 本地运行
+
+```bash
+mvn test
+mvn package -DskipTests
+./start.sh start
+./start.sh status
+./start.sh stop
+```
+
+默认 `local` profile 使用本地 H2 文件数据库，便于开发验证。首次启动如果没有管理员，会创建默认管理员：
+
+- 用户名：`admin`
+- 密码：`admin123456`
+
+生产环境需要使用 `prod` profile，并通过环境变量显式提供 MySQL 和管理员初始化配置。
