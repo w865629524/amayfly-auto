@@ -45,7 +45,9 @@ a {
 nav {
     align-items: center;
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
+    justify-content: flex-end;
 }
 
 .layout {
@@ -208,10 +210,15 @@ button {
 }
 
 @media (max-width: 760px) {
-    .topbar,
+    .topbar {
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+    }
+
     nav {
-        align-items: flex-start;
-        flex-direction: column;
+        gap: 12px;
+        justify-content: flex-end;
     }
 
     .content-grid,

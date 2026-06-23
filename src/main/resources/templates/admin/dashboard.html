@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>管理后台 - Amayfly</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
@@ -14,7 +15,6 @@
         <a th:href="@{/admin/profile}">个人资料</a>
         <a th:href="@{/admin/users/new}">创建用户</a>
         <form th:action="@{/logout}" method="post" class="inline-form">
-            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <button type="submit" class="link-button">退出</button>
         </form>
     </nav>
