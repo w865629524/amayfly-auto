@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: amayfly-auto
+  profiles:
+    default: local
+  thymeleaf:
+    cache: false
+  flyway:
+    enabled: true
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+amayfly:
+  admin:
+    username: ${AMAYFLY_ADMIN_USERNAME:admin}
+    email: ${AMAYFLY_ADMIN_EMAIL:admin@example.com}
+    password: ${AMAYFLY_ADMIN_PASSWORD:admin123456}

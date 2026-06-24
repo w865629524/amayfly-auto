@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理后台 - Amayfly</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/admin}">Amayfly Admin</a>
+    <nav>
+        <a th:href="@{/}">首页</a>
+        <a th:href="@{/admin/profile}">个人资料</a>
+        <a th:href="@{/admin/users/new}">创建用户</a>
+        <form th:action="@{/logout}" method="post" class="inline-form">
+            <button type="submit" class="link-button">退出</button>
+        </form>
+    </nav>
+</header>
+<main class="layout">
+    <section class="hero compact">
+        <p class="eyebrow">Dashboard</p>
+        <h1 th:text="'你好，' + ${currentUser.displayName}">你好</h1>
+        <p>这里是管理后台基础界面。博客发布和内容管理将在后续迭代接入。</p>
+    </section>
+    <section class="metric-grid">
+        <div class="metric">
+            <span>用户数</span>
+            <strong th:text="${userCount}">0</strong>
+        </div>
+        <div class="metric">
+            <span>草稿数</span>
+            <strong>0</strong>
+        </div>
+        <div class="metric">
+            <span>已发布</span>
+            <strong>0</strong>
+        </div>
+    </section>
+</main>
+</body>
+</html>

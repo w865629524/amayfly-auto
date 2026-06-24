@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>个人资料 - Amayfly</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/admin}">Amayfly Admin</a>
+    <nav><a th:href="@{/admin}">返回后台</a></nav>
+</header>
+<main class="form-page">
+    <form class="panel wide" th:action="@{/admin/profile}" th:object="${profile}" method="post">
+        <h1>个人资料</h1>
+        <p class="success" th:if="${param.updated}">资料已更新。</p>
+        <p class="error" th:if="${#fields.hasGlobalErrors()}" th:each="err : ${#fields.globalErrors()}" th:text="${err}">保存失败</p>
+        <label>
+            邮箱
+            <input th:field="*{email}" type="email" required>
+            <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">邮箱错误</span>
+        </label>
+        <label>
+            昵称
+            <input th:field="*{displayName}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}">昵称错误</span>
+        </label>
+        <label>
+            头像链接
+            <input th:field="*{avatarUrl}">
+        </label>
+        <label>
+            简介
+            <textarea th:field="*{bio}" rows="5"></textarea>
+            <span class="field-error" th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}">简介错误</span>
+        </label>
+        <button type="submit">保存</button>
+    </form>
+</main>
+</body>
+</html>

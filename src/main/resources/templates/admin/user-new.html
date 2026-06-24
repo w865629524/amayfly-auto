@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>创建用户 - Amayfly</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/admin}">Amayfly Admin</a>
+    <nav><a th:href="@{/admin}">返回后台</a></nav>
+</header>
+<main class="form-page">
+    <form class="panel wide" th:action="@{/admin/users}" th:object="${userForm}" method="post">
+        <h1>创建用户</h1>
+        <p class="success" th:if="${param.created}">用户已创建。</p>
+        <p class="error" th:if="${#fields.hasGlobalErrors()}" th:each="err : ${#fields.globalErrors()}" th:text="${err}">创建失败</p>
+        <label>
+            用户名
+            <input th:field="*{username}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">用户名错误</span>
+        </label>
+        <label>
+            邮箱
+            <input th:field="*{email}" type="email" required>
+            <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">邮箱错误</span>
+        </label>
+        <label>
+            昵称
+            <input th:field="*{displayName}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}">昵称错误</span>
+        </label>
+        <label>
+            初始密码
+            <input th:field="*{password}" type="password" required minlength="8">
+            <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">密码错误</span>
+        </label>
+        <label>
+            角色
+            <select name="roles">
+                <option value="USER">普通用户</option>
+                <option value="ADMIN">管理员</option>
+            </select>
+        </label>
+        <button type="submit">创建</button>
+    </form>
+</main>
+</body>
+</html>
